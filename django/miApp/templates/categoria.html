@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ categoria_actual.nombre }} - Dulce Repostería</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background-color: #fff5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .product-card { background: white; border-radius: 15px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+        .price { color: #e74c3c; font-weight: bold; font-size: 1.3rem; margin: 0.5rem 0; }
+        .btn { background: #f8d7da; color: #721c24; padding: 0.7rem 1.5rem; text-decoration: none; border-radius: 25px; font-weight: bold; display: inline-block; margin: 0.5rem 0.5rem 0.5rem 0; transition: all 0.3s ease; }
+        .btn:hover { background: #721c24; color: white; }
+        .page-title { color: #721c24; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+        .page-title h1 { font-size: 2rem; }
+        .product-count { background: #721c24; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="container">
+        <div class="page-title">
+            <a href="{% url 'home' %}" class="btn">← Volver al Inicio</a>
+            <h1>{{ categoria_actual.nombre }}</h1>
+            <span class="product-count">{{ productos|length }} productos</span>
+        </div>
+        <div class="product-grid">
+            {% for producto in productos %}
+            <div class="product-card">
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                {% else %}
+                <img src="https://via.placeholder.com/300x200/f8d7da/721c24?text=Imagen+No+Disponible" alt="Imagen no disponible">
+                {% endif %}
+                <h3>{{ producto.nombre }}</h3>
+                <p class="price">${{ producto.precio }}</p>
+                <p><strong>Stock:</strong> {{ producto.stock }} unidades</p>
+                <a href="{% url 'detalle_producto' producto.id %}" class="btn">Ver Detalles</a>
+            </div>
+            {% empty %}
+            <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                <p style="font-size: 1.2rem; color: #721c24;">No hay productos en "{{ categoria_actual.nombre }}".</p>
+                <a href="{% url 'home' %}" class="btn" style="margin-top: 1rem;">Ver todos los productos</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

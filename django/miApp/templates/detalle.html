@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ producto.nombre }} - Dulce Repostería</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background-color: #fff5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); margin-top: 2rem; }
+        .product-image img { width: 100%; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .product-info h1 { color: #721c24; font-size: 2.2rem; margin-bottom: 1rem; }
+        .price { font-size: 2rem; color: #e74c3c; font-weight: bold; margin: 1rem 0; }
+        .category { background: #f8d7da; color: #721c24; padding: 0.5rem 1rem; border-radius: 20px; display: inline-block; margin-bottom: 1rem; font-weight: bold; }
+        .stock { color: #27ae60; font-weight: bold; font-size: 1.1rem; margin: 1rem 0; }
+        .description { line-height: 1.6; margin: 1.5rem 0; font-size: 1.1rem; color: #555; }
+        .btn { background: #f8d7da; color: #721c24; padding: 0.8rem 2rem; text-decoration: none; border-radius: 25px; font-weight: bold; display: inline-block; margin-right: 1rem; transition: all 0.3s ease; border: 2px solid #f8d7da; }
+        .btn:hover { background: #721c24; color: white; border-color: #721c24; }
+        .btn-secondary { background: transparent; color: #721c24; border: 2px solid #721c24; }
+        .btn-secondary:hover { background: #721c24; color: white; }
+        .product-meta { display: flex; gap: 2rem; margin: 1.5rem 0; padding: 1rem; background: #f8f9fa; border-radius: 10px; }
+        .meta-item { text-align: center; }
+        .meta-label { font-size: 0.9rem; color: #666; }
+        .meta-value { font-weight: bold; color: #721c24; }
+    </style>
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="container">
+        <a href="{% url 'home' %}" class="btn btn-secondary">← Volver al Inicio</a>
+        <a href="{% url 'categoria' producto.categoria.id %}" class="btn btn-secondary">Ver más {{ producto.categoria.nombre }}</a>
+        <div class="product-detail">
+            <div class="product-image">
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                {% else %}
+                <img src="https://via.placeholder.com/500x400/f8d7da/721c24?text=Imagen+No+Disponible" alt="Imagen no disponible">
+                {% endif %}
+            </div>
+            <div class="product-info">
+                <span class="category">{{ producto.categoria.nombre }}</span>
+                <h1>{{ producto.nombre }}</h1>
+                <div class="price">${{ producto.precio }}</div>
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Stock disponible</div>
+                        <div class="meta-value">{{ producto.stock }} unidades</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Categoría</div>
+                        <div class="meta-value">{{ producto.categoria.nombre }}</div>
+                    </div>
+                </div>
+                <div class="stock">✅ Disponible en stock</div>
+                <div class="description">
+                    <h3 style="color: #721c24; margin-bottom: 0.5rem;">Descripción:</h3>
+                    <p>{{ producto.descripcion }}</p>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <a href="{% url 'home' %}" class="btn">Seguir comprando</a>
+                    <a href="{% url 'categoria' producto.categoria.id %}" class="btn btn-secondary">Ver similar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
